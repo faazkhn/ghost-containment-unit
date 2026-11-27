@@ -1,17 +1,20 @@
 # 👻 Ghost Containment Unit — a Kiro Crew app for GHOST TRAP
 
 Autonomous resilience operations. Separate repository, as required for the Kiroween 2026
-"Best Kiro Crew App" prize. Uses the GHOST TRAP engine and CLI.
+"Best Kiro Crew App" prize. Uses the [Ghost Trap engine and CLI](https://github.com/faazkhn/ghost-trap).
 
 ## What it does
-A crew of always-on Kiro bots that keep your app haunted-tested while you sleep:
+The shipped nightly workflow has two command crons and two reporting agents. The Hunter prioritises
+replay cases, and the Warden checks stored certificates against the fixed builds. Their reports use
+the engine's invariant verdicts. The Medium and Exorcist are optional agent configurations for
+investigation and fix review.
 
 | Crew member (ghost avatar) | Job |
 |---|---|
 | **The Hunter** | Nightly cron: picks which (journey × ghost × anchor) cells to test, prioritising recently changed code, past failures and never-tested cells |
-| **The Medium** | Investigates a new failure: shrinks it, reads the certificate, proposes a hypothesis |
-| **The Exorcist** | Opens a reviewable PR with a fix + the exported regression test (never auto-deploys) |
-| **The Warden** | Re-runs every stored certificate against `main`; exits red if a ghost returns |
+| **The Medium** | Investigation prompt for shrinking a failure, reading the certificate and proposing a hypothesis |
+| **The Exorcist** | Review prompt for preparing a fix and exported regression test on a branch |
+| **The Warden** | Re-runs stored certificates against the fixed builds and reports returned ghosts |
 
 ## Self-optimising (measured, not claimed)
 `npm run measure` compares the Hunter's prioritised allocation with random allocation on the same
@@ -33,17 +36,9 @@ metric, **random wins**. Fixing that (for example, reserving part of the budget 
 open work, and the dashboard shows both numbers.
 
 ## Dashboard
-Contained ghosts · open hauntings · active wards · each bot's current task · a "morning report"
-of what was found overnight. Built with `@kirocrew/app-sdk` dashboard hooks.
-
-## Build notes (checked against kiro.dev/docs/crew/apps, 2026-11-27)
-- Dashboard UI: TypeScript/React with `@kirocrew/app-sdk` hooks (`useAppApi`, `useAppEvents`,
-  `useNotify`, `useNavBadge`) and `@kirocrew/app-sdk/ui` components.
-- Scheduling: Crew cron jobs (`addCron`, `pauseCron`, `resumeCron`).
-- Agents: install agent configs (`installAgentConfig`) for Hunter / Medium / Exorcist / Warden.
-- MCP: register the `ghost-trap` MCP server via `registerAppMcp`.
-- Manifest: `app.json` — check the Manifest reference page for the full schema before writing it.
-- Install locally through the Crew Gateway (`POST /api/apps/install`) for development.
+The Crew dashboard displays the morning report, invariant failures, the measured baseline comparison,
+and how many certificates passed the latest ward run. The TypeScript/React UI uses the Crew SDK's
+navigation badge and UI components, and reads the app backend's status endpoint.
 
 ## License
 MIT
@@ -67,11 +62,10 @@ mkdir -p ~/.config/ghost-containment-unit && echo /path/to/ghost-trap > ~/.confi
 ```
 
 ```bash
-npm install && npm test         # allocation tests
+npm ci && npm test              # allocation tests
 npm run measure                 # the self-optimising measurement
 NIGHT=1 npm run hunt            # one nightly hunt against the vulnerable HauntBench builds
-cd ui && npm install && npm run build
-curl -X POST http://localhost:5476/api/apps/install -H 'Content-Type: application/json' -d '{"source": "./ghost-containment-unit"}'
+(cd ui && npm ci && npm run build)
 ```
 
 ## Running it in Kiro Crew (verified on Kiro Crew 0.13.1)
@@ -96,12 +90,8 @@ kirocrew cron add "ghost-containment-unit/ward-run" "Deterministic nightly ward 
 
 Adjust `/opt/homebrew/bin` to wherever `node` and `npm` live on your machine.
 
-## Not yet verified inside Kiro Crew (the docs leave these open)
-- How a UI bundle exposes its page: the docs show a default-exported component *and* a
-  `mountFunction` (default `mount`). `ui/src/App.tsx` exports both.
-- How a `type: "node"` backend is launched. App-declared `mcpServers` did not appear in Crew's MCP registry on 0.13.1, so the Medium and Warden cannot call the `ghost-trap` tools from Crew yet.
-- Whether agent JSON can carry `mcpServers` (here the MCP server is declared at app level).
-- Which Node package exports `installAgentConfig` / `registerAppMcp` / `addCron`. The docs say
-  there is no published TypeScript client, so this app relies on manifest-declared `agents`,
-  `crons` and `mcpServers` (`resources: "gateway"`, the default) instead of calling them.
-- The Exorcist's PR flow has not been exercised against a real repository yet.
+## Integration limits
+The nightly hunt and ward were exercised in Kiro Crew 0.13.1. The optional Medium and Exorcist
+flows require additional tool configuration. In that version, the app-level MCP declaration did
+not register the tools for those agents, and the pull-request workflow has not been run end to end.
+Use the Ghost Trap CLI or its Kiro MCP configuration for investigation and certificate replay.
