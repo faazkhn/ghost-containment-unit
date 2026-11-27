@@ -58,8 +58,13 @@ hunter/hunt.ts            the nightly hunt → state/morning-report.json (cron: 
 backend/server.mjs        /status for the dashboard (serves only files written by real runs)
 ui/                       dashboard page (Vite library build → ui/dist/index.mjs)
 ```
-Clone this repo next to `ghost-trap` (`…/ghost-trap` and `…/ghost-containment-unit`): the crew imports the
-GHOST TRAP engine and runs its MCP server from there. It does not reimplement the engine.
+The crew imports the GHOST TRAP engine and runs its MCP server from a GHOST TRAP checkout; it does not
+reimplement the engine. Tell it where that checkout is (Kiro Crew copies apps to `~/.kiro/crew/apps/`):
+
+```bash
+mkdir -p ~/.config/ghost-containment-unit && echo /path/to/ghost-trap > ~/.config/ghost-containment-unit/ghost-trap-dir
+# or export GHOST_TRAP_DIR=/path/to/ghost-trap; a sibling checkout (../ghost-trap) also works for local runs
+```
 
 ```bash
 npm install && npm test         # allocation tests
