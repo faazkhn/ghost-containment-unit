@@ -1,0 +1,18 @@
+{
+  "name": "ghost-containment-unit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Kiro Crew app for GHOST TRAP: Hunter, Medium, Exorcist and Warden keep your app haunted-tested.",
+  "scripts": {
+    "test": "vitest run",
+    "measure": "tsx hunter/measure.ts",
+    "hunt": "tsx hunter/hunt.ts",
+    "backend": "node backend/server.mjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  }
+}

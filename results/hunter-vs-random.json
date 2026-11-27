@@ -1,0 +1,786 @@
+{
+  "summary": {
+    "question": "Distinct failing cells found per 100 runs: prioritised Hunter vs random allocation, same budget",
+    "budgetRuns": 100,
+    "seeds": 30,
+    "cellSpace": 1134,
+    "ghosts": [
+      {
+        "id": "syn-elevator-banshee",
+        "provenance": "synthetic"
+      },
+      {
+        "id": "syn-stadium-poltergeist",
+        "provenance": "synthetic"
+      },
+      {
+        "id": "syn-tunnel-wraith",
+        "provenance": "synthetic"
+      }
+    ],
+    "target": "HauntBench vulnerable variants (planted, disclosed bugs)",
+    "random": {
+      "failingCellsPer100Runs": {
+        "mean": 16,
+        "min": 9,
+        "max": 24
+      },
+      "runsToFirstFailure": {
+        "mean": 7.3,
+        "min": 1,
+        "max": 29
+      },
+      "distinctViolations": {
+        "mean": 3,
+        "min": 3,
+        "max": 3
+      }
+    },
+    "prioritised": {
+      "failingCellsPer100Runs": {
+        "mean": 59.8,
+        "min": 37,
+        "max": 73
+      },
+      "runsToFirstFailure": {
+        "mean": 6.5,
+        "min": 1,
+        "max": 20
+      },
+      "distinctViolations": {
+        "mean": 2.2,
+        "min": 1,
+        "max": 3
+      }
+    },
+    "prioritisedWonSeeds": 30,
+    "tiedSeeds": 0
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 15,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 11
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 43,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger"
+        ],
+        "runsToFirstFailure": 1
+      }
+    },
+    {
+      "seed": 2,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 17,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 3
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 73,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      }
+    },
+    {
+      "seed": 3,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 20,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 62,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 3
+      }
+    },
+    {
+      "seed": 4,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 24,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 3
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 73,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 4
+      }
+    },
+    {
+      "seed": 5,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 16,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 6
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 59,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 20
+      }
+    },
+    {
+      "seed": 6,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 11,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 14
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 59,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 4
+      }
+    },
+    {
+      "seed": 7,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 13,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 24
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 37,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 20
+      }
+    },
+    {
+      "seed": 8,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 16,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 4
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 59,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 14
+      }
+    },
+    {
+      "seed": 9,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 19,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 5
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 68,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 12
+      }
+    },
+    {
+      "seed": 10,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 18,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 11
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 73,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      }
+    },
+    {
+      "seed": 11,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 10,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 1
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 55,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 8
+      }
+    },
+    {
+      "seed": 12,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 18,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 73,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      }
+    },
+    {
+      "seed": 13,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 15,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 1
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 65,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 1
+      }
+    },
+    {
+      "seed": 14,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 18,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 4
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 60,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 3
+      }
+    },
+    {
+      "seed": 15,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 20,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 1
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 50,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 9
+      }
+    },
+    {
+      "seed": 16,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 17,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 49,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      }
+    },
+    {
+      "seed": 17,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 14,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 26
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 70,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      }
+    },
+    {
+      "seed": 18,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 9,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 29
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 59,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 6
+      }
+    },
+    {
+      "seed": 19,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 24,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 4
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 60,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 5
+      }
+    },
+    {
+      "seed": 20,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 15,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 5
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 59,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 7
+      }
+    },
+    {
+      "seed": 21,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 12,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 62,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 4
+      }
+    },
+    {
+      "seed": 22,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 19,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 61,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 1
+      }
+    },
+    {
+      "seed": 23,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 18,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 72,
+        "distinctViolations": [
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 2
+      }
+    },
+    {
+      "seed": 24,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 17,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 3
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 43,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger"
+        ],
+        "runsToFirstFailure": 19
+      }
+    },
+    {
+      "seed": 25,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 12,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 10
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 61,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 8
+      }
+    },
+    {
+      "seed": 26,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 10,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 12
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 60,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 4
+      }
+    },
+    {
+      "seed": 27,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 20,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 5
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 61,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 5
+      }
+    },
+    {
+      "seed": 28,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 18,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 1
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 61,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 9
+      }
+    },
+    {
+      "seed": 29,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 10,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 4
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 60,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 4
+      }
+    },
+    {
+      "seed": 30,
+      "random": {
+        "strategy": "random",
+        "runs": 100,
+        "failingCells": 16,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger",
+          "ghostdocs:acknowledged-edits-preserved"
+        ],
+        "runsToFirstFailure": 21
+      },
+      "prioritised": {
+        "strategy": "prioritised",
+        "runs": 100,
+        "failingCells": 46,
+        "distinctViolations": [
+          "ghostcart:one-order-per-checkout",
+          "ghostcart:ui-matches-ledger"
+        ],
+        "runsToFirstFailure": 11
+      }
+    }
+  ]
+}

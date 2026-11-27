@@ -1,0 +1,24 @@
+{
+  "name": "ghost-containment-unit",
+  "version": "0.1.0",
+  "displayName": "Ghost Containment Unit",
+  "description": "Always-on resilience crew for GHOST TRAP: the Hunter haunts your app nightly, the Medium investigates, the Exorcist opens reviewable fix PRs, the Warden re-verifies every certificate.",
+  "author": "Faaz",
+  "license": "MIT",
+  "tags": ["testing", "resilience", "network", "kiroween"],
+  "agents": ["agents/hunter.json", "agents/medium.json", "agents/exorcist.json", "agents/warden.json"],
+  "crons": [
+    { "name": "nightly-hunt", "cron_expr": "0 2 * * *", "agent": "hunter", "message": "Run the nightly hunt: `npm run hunt`, then summarise state/morning-report.json. Verdicts come only from GHOST TRAP invariants; report them verbatim." },
+    { "name": "nightly-ward", "cron_expr": "30 2 * * *", "agent": "warden", "message": "Re-verify every certificate in certificates/ with the ghost-trap MCP `ward` tool against the fixed build. Report any ghost that returned." }
+  ],
+  "mcpServers": {
+    "ghost-trap": { "command": "node", "args": ["../ghost-trap/packages/mcp-server/bin/ghost-trap-mcp.js"] }
+  },
+  "backend": { "type": "node", "entryPoint": "backend/server.mjs", "healthCheck": "/health" },
+  "ui": {
+    "entry": "ui/dist/index.mjs",
+    "pages": [{ "route": "/apps/ghost-containment-unit", "label": "Ghost Containment", "icon": "Ghost" }]
+  },
+  "permissions": { "api": [], "events": ["notification"], "cron": true, "network": false },
+  "setup": { "onInstall": "npm install && cd ui && npm install && npm run build" }
+}
