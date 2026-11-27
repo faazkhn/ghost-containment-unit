@@ -22,13 +22,13 @@
       "name": "nightly-hunt",
       "cron_expr": "0 2 * * *",
       "agent": "hunter",
-      "message": "Run the nightly hunt: in this app's install directory (~/.kiro/crew/apps/ghost-containment-unit) run `npm run hunt`, then summarise state/morning-report.json. Verdicts come only from GHOST TRAP invariants; report them verbatim."
+      "message": "Morning report: read ~/.kiro/crew/apps/ghost-containment-unit/state/morning-report.json (written at 01:55 by the hunt-run command cron, which runs the GHOST TRAP engine; no LLM involved). Summarise it: build variant, night seed, runs, failing cells, and the violated invariant ids exactly as recorded. Never decide or soften a verdict yourself."
     },
     {
       "name": "nightly-ward",
       "cron_expr": "30 2 * * *",
       "agent": "warden",
-      "message": "Re-verify every certificate in certificates/ with the ghost-trap MCP `ward` tool against the fixed build. Report any ghost that returned."
+      "message": "Ward report: read ~/.kiro/crew/apps/ghost-containment-unit/state/ward-report.json (written at 02:25 by the ward-run command cron; no LLM). Report every certificate's verdict, runs and failures exactly as recorded, and raise the alarm for any returned ghost."
     }
   ],
   "mcpServers": {

@@ -74,10 +74,32 @@ cd ui && npm install && npm run build
 curl -X POST http://localhost:5476/api/apps/install -H 'Content-Type: application/json' -d '{"source": "./ghost-containment-unit"}'
 ```
 
+## Running it in Kiro Crew (verified on Kiro Crew 0.13.1)
+Crew agents have file tools but no shell, and app-declared crons are agent crons. So the two
+deterministic jobs (the hunt and the ward) run as **command crons** with no LLM, and the Hunter
+and Warden agents get read-only file access (`fs_read`) to report their output verbatim.
+
+```bash
+kirocrew app install /path/to/ghost-containment-unit
+kirocrew app enable ghost-containment-unit        # asks you to trust this app (third-party apps are deny-by-default)
+R='cd $HOME/.kiro/crew/apps/ghost-containment-unit && PATH=/opt/homebrew/bin:/usr/bin:/bin /opt/homebrew/bin/npm install --no-audit --no-fund --silent && PATH=/opt/homebrew/bin:/usr/bin:/bin /opt/homebrew/bin/npm run --silent'
+kirocrew cron add "ghost-containment-unit/hunt-run" "Deterministic nightly hunt (no LLM)" --cron "55 1 * * *" --command "$R hunt"
+kirocrew cron add "ghost-containment-unit/ward-run" "Deterministic nightly ward (no LLM)" --cron "25 2 * * *" --command "$R ward"
+```
+
+| Time (local) | Job | Kind | Output |
+|---|---|---|---|
+| 01:55 | `hunt-run` | command | `state/morning-report.json` |
+| 02:00 | `nightly-hunt` (Hunter) | agent, `fs_read` | morning report, verbatim |
+| 02:25 | `ward-run` | command | `state/ward-report.json` (exit 1 if a ghost returned) |
+| 02:30 | `nightly-ward` (Warden) | agent, `fs_read` | alarm on any returned ghost |
+
+Adjust `/opt/homebrew/bin` to wherever `node` and `npm` live on your machine.
+
 ## Not yet verified inside Kiro Crew (the docs leave these open)
 - How a UI bundle exposes its page: the docs show a default-exported component *and* a
   `mountFunction` (default `mount`). `ui/src/App.tsx` exports both.
-- How a `type: "node"` backend is launched, and how relative `mcpServers.args` paths resolve.
+- How a `type: "node"` backend is launched. App-declared `mcpServers` did not appear in Crew's MCP registry on 0.13.1, so the Medium and Warden cannot call the `ghost-trap` tools from Crew yet.
 - Whether agent JSON can carry `mcpServers` (here the MCP server is declared at app level).
 - Which Node package exports `installAgentConfig` / `registerAppMcp` / `addCron`. The docs say
   there is no published TypeScript client, so this app relies on manifest-declared `agents`,

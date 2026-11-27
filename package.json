@@ -9,7 +9,8 @@
     "test": "vitest run",
     "measure": "tsx hunter/measure.ts",
     "hunt": "tsx hunter/hunt.ts",
-    "backend": "node backend/server.mjs"
+    "backend": "node backend/server.mjs",
+    "ward": "tsx hunter/ward.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.15",

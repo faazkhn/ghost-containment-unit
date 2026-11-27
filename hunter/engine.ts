@@ -16,8 +16,9 @@ if (!existsSync(join(GHOST_TRAP_DIR, "packages/engine/src/index.ts"))) {
 }
 const load = (p: string) => import(join(GHOST_TRAP_DIR, p));
 const engine: typeof Engine = await load("packages/engine/src/index.ts");
-export const { DEFAULT_GRID, hash32, makeRng, outageImpairment, runUniverses } = engine;
+export const { DEFAULT_GRID, hash32, makeRng, outageImpairment, runUniverses, parseCertificate, replayCertificate } = engine;
 export type BenchApp = Engine.BenchApp;
 export const { ghostcart } = await load("hauntbench/apps/ghostcart/src/index.ts");
 export const { ghostdocs } = await load("hauntbench/apps/ghostdocs/src/index.ts");
+export const { ghostchat } = await load("hauntbench/apps/ghostchat/src/index.ts");
 export const { loadSpecimens } = await load("hauntbench/src/specimens.ts");
